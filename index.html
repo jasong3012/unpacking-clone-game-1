@@ -1083,7 +1083,7 @@ function loadHome(i){
   sun.position.set(cx+3.2,7.5,cz+4.4);
   const sc_=Math.max(home.W,home.D)*0.85;
   Object.assign(sun.shadow.camera,{left:-sc_,right:sc_,top:sc_,bottom:-sc_,near:1,far:25}); sun.shadow.camera.updateProjectionMatrix();
-  hintsLeft=3; lastScore=null; setEve(0);
+  anims.delete('eve'); hintsLeft=3; lastScore=null; setEve(0);
   fitCamera();
   updateHud();
 }
@@ -1421,8 +1421,7 @@ function finishHome(){
   saveProgress();
   updateHud();
   Snd.arp();
-  animate('eve',RM?0.2:2.4,k=>setEve(k),ease.inOutCubic);
-  setTimeout(showEnd, RM?300:2600);
+  animate('eve',RM?0.2:2.4,k=>setEve(k),ease.inOutCubic,()=>setTimeout(showEnd, RM?50:250));
 }
 function showEnd(){
   if(state!=='reveal') return;
