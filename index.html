@@ -57,7 +57,9 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:ui-rounded,system-ui,
 .toast.ideal{border-left-color:var(--sage)} .toast.wrong{border-left-color:var(--terra)} .toast.ok{border-left-color:var(--gold)}
 .toast svg{flex:none}
 .overlay{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:16px;transition:opacity var(--dur);background:rgba(239,230,212,.35)}
-.overlay.hidden{opacity:0;pointer-events:none}
+.overlay.hidden{opacity:0;pointer-events:none;visibility:hidden;transition:opacity var(--dur),visibility 0s var(--dur)}
+.overlay.hidden *{pointer-events:none!important}
+.sheet:not(.show) *{pointer-events:none!important}
 .card{background:rgba(251,247,238,.97);border-radius:28px;padding:24px 22px 20px;box-shadow:0 3px 0 rgba(140,115,80,.12),0 24px 60px rgba(70,55,35,.25);
   width:min(440px,100%);max-height:calc(100% - 8px);overflow:auto;transition:transform var(--dur) var(--ease)}
 .overlay.hidden .card{transform:translateY(24px) scale(.97)}
@@ -1605,6 +1607,7 @@ window.game = {
   get progress(){ return JSON.parse(JSON.stringify(progress)); },
   get lastScore(){ return lastScore; },
   get viewport(){ return {w:viewW,h:viewH}; },
+  pickAt(x,y){ const r=pickAt(x,y); return r?{type:r.type,label:r.obj.label||r.obj.name}:null; },
 };
 
 /* =========================================================
